@@ -1,0 +1,253 @@
+/* ================= ROOT VARIABLES ================= */
+:root {
+  /* Base */
+  --bg-main: #000000;
+  --text-main: aliceblue;
+
+  /* Borders */
+  --border-default: gray;
+
+  /* Buttons */
+  --btn-primary: #fbc531;
+  --btn-danger: #ef4444;
+
+  /* Canvas */
+  --canvas-bg: #1e1e1e;
+  --canvas-grid: #2a2a2a;
+  --canvas-border: #555555;
+
+  /* Inputs */
+  --input-bg: #f9fafb;
+  --input-border: #d1d5db;
+  --input-text: #000000;
+
+  /* Traffic dots */
+  --red: red;
+  --yellow: yellow;
+  --green: green;
+
+}
+
+.light {
+  /* Base */
+  --bg-main: #f5f5f5;
+  --text-main: #111111;
+
+  /* Borders */
+  --border-default: #d1d5db;
+
+  /* Buttons */
+  --btn-primary: #fbc531;
+  --btn-danger: #dc2626;
+
+  /* Canvas */
+  --canvas-bg: #ffffff;
+  --canvas-grid: #e5e7eb;
+  --canvas-border: #9ca3af;
+
+  /* Inputs */
+  --input-bg: #ffffff;
+  --input-border: #d1d5db;
+  --input-text: #111111;
+
+  /* Traffic dots (same hi rehte hain) */
+  --red: red;
+  --yellow: yellow;
+  --green: green;
+}
+
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= BODY ================= */
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: monospace;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* ================= NAV ================= */
+nav {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.left-nav {
+  display: flex;
+  gap: 10px;
+}
+
+#nav-icon {
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  margin-top: 5px;
+}
+
+.one { background-color: var(--red); }
+.two { background-color: var(--yellow); }
+.three { background-color: var(--green); }
+
+nav h2 {
+  margin-left: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+nav button {
+  padding: 6px 12px;
+  border: none;
+  background: var(--btn-primary);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+
+
+
+/* ================= LAYOUT ================= */
+.container {
+  display: grid;
+  grid-template-columns: 260px 1fr 300px;
+  height: calc(100vh - 60px);
+}
+
+.container button {
+  padding: 6px 12px;
+  border: none;
+  background: var(--btn-primary);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* ================= LAYERS ================= */
+.layer {
+  padding: 8px 10px;
+}
+
+.layer h2 {
+  margin-bottom: 15px;
+}
+
+.layer-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ================= CANVAS ================= */
+.canvas {
+  margin: 10px;
+  position: relative;
+  background-color: var(--canvas-bg);
+
+  background:
+    linear-gradient(var(--canvas-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px);
+
+  background-size: 20px 20px;
+  border: 1px dashed var(--canvas-border);
+}
+
+/* ================= PROPERTIES ================= */
+.property {
+  padding: 8px 10px;
+}
+
+.property h2 {
+  margin-bottom: 10px;
+}
+
+.horizontal-line {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-default);
+  margin-bottom: 15px;
+}
+
+.propContent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ================= INPUTS ================= */
+input {
+  width: 225px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--input-text);
+}
+
+/* ================= BACKGROUND COLOR FIELD ================= */
+.bg-field {
+  margin-bottom: 16px;
+}
+
+.bg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bg-row input[type="color"] {
+  width: 40px;
+  height: 32px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--input-border);
+}
+
+.bg-row input[type="text"] {
+  width: 100px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--input-border);
+  padding: 0 10px;
+  background: var(--input-bg);
+  color: var(--input-text);
+}
+
+/* ================= TEXT AREA ================= */
+#propText {
+  width: 100%;
+  height: 100px;
+  border-radius: 6px;
+  border: 1px solid var(--input-border);
+  padding: 10px;
+  font-size: 13px;
+  background: var(--input-bg);
+  color: var(--input-text);
+}
+
+/* ================= DELETE BUTTON ================= */
+#deleteBtn {
+  width: 100%;
+  padding: 12px;
+  background: var(--btn-danger);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+
+.selected {
+  outline: 2px solid #00aaff;
+  outline-offset: 2px;
+}

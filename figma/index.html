@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="left-nav">
+            <div class="one" id="nav-icon"></div>
+            <div class="two" id="nav-icon"></div>
+            <div class="three" id="nav-icon"></div>
+            <h2>Figma-Designing Tool</h2>
+        </div>
+       <div class="right-nav">
+        
+         <button id="theme">Change-theme</button>
+
+         <button>Export</button>
+       </div>
+    </nav>
+
+    <div class="container">
+        <div class="layer">
+            <h2>Layers</h2>
+
+            <div class="layer-btn">
+                <button>Move-Up</button>
+                <button>Move-Down</button>
+                <button id="addRect"> Add Rectangle</button>
+                <button id="addText"> Add Text</button>
+            </div>
+
+
+        </div>
+
+        <div class="canvas">
+
+        </div>
+
+
+        <div class="property">
+
+            <h2>Propeties</h2>
+            <div class="horizontal-line"></div>
+
+            <div class="propContent">
+
+
+                <div class="hight-width">
+                    <label>Width <input id="propWidth" type="number"> px </label>
+                    <label>Height <input id="propHeight" type="number"> px</label>
+                </div>
+
+                <div class="bg-field">
+                    <label>Background Color</label>
+                    <div class="bg-row">
+                        <input type="color" id="propBg" value="#cccccc">
+                        <input type="text" value="#cccccc" readonly>
+                    </div>
+                </div>
+
+                <div class="rotation">
+                    <label>Rotation <input type="number"></label>
+                </div>
+
+                <div class="text-content">
+                    <label>Text Content <label for="propText"></label>
+                        <textarea id="propText" placeholder="Text here"></textarea></label>
+                </div>
+
+             <div class="delete">
+                   <button id="deleteBtn">Delete</button>
+                        </div>
+
+            </div>
+
+                
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
