@@ -10,6 +10,7 @@
 
 <body>
 
+    
     <nav>
         <div class="left-nav">
             <div class="one" id="nav-icon"></div>
@@ -17,32 +18,37 @@
             <div class="three" id="nav-icon"></div>
             <h2>Figma-Designing Tool</h2>
         </div>
-       <div class="right-nav">
-        
-         <button id="theme">Change-theme</button>
+        <div class="right-nav">
 
-         <button>Export</button>
-       </div>
+            <button id="theme">Change-theme</button>
+            <button id="exportHTML">Export HTML</button>
+            <button id="exportJSON">Export JSON</button>
+
+        </div>
     </nav>
 
+
     <div class="container">
+
+
         <div class="layer">
             <h2>Layers</h2>
-
             <div class="layer-btn">
-                <button>Move-Up</button>
-                <button>Move-Down</button>
+                <button id="moveUp">Move-Up</button>
+                <button id="moveDown">Move-Down</button>
                 <button id="addRect"> Add Rectangle</button>
                 <button id="addText"> Add Text</button>
             </div>
-
-
+            <div class="layer-panel">
+                <h3>Layers</h3>
+                <div id="layersList">
+                </div>
+            </div>
         </div>
 
         <div class="canvas">
 
         </div>
-
 
         <div class="property">
 
@@ -61,12 +67,12 @@
                     <label>Background Color</label>
                     <div class="bg-row">
                         <input type="color" id="propBg" value="#cccccc">
-                        <input type="text" value="#cccccc" readonly>
+                        <input type="text" id="propBgProperty" value="#cccccc" readonly>
                     </div>
                 </div>
 
                 <div class="rotation">
-                    <label>Rotation <input type="number"></label>
+                    <input type="number" id="propRot" placeholder="Rotation (deg)">
                 </div>
 
                 <div class="text-content">
@@ -74,15 +80,16 @@
                         <textarea id="propText" placeholder="Text here"></textarea></label>
                 </div>
 
-             <div class="delete">
-                   <button id="deleteBtn">Delete</button>
-                        </div>
+                <div class="delete">
+                    <button id="deleteBtn">Delete</button>
+                </div>
 
             </div>
 
-                
+
         </div>
     </div>
+
 
     <script type="module" src="script.js"></script>
 </body>
