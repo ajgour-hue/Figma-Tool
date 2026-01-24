@@ -28,21 +28,22 @@ const MIN_H = 30;
 
 // layers panel
 const layersList = document.querySelector('#layersList');
+let idCount = 0;
 
 
 
 //  + rect
 function addRectangle() {
-
+ 
     const addRectBtn = document.querySelector('#addRect');
 
     addRectBtn.addEventListener('click', () => {
-
+ idCount++; 
         const rect = document.createElement('div');
-
-        rect.style.width = '120px';
-        rect.style.height = '80px';
-        rect.style.background = '#fbc531';
+rect.dataset.id = idCount;
+        rect.style.width = '160px';
+        rect.style.height = '100px';
+        rect.style.background = '#6366F1';
         rect.style.position = 'absolute';
         rect.style.left = '20px';
         rect.style.top = '20px';
@@ -75,13 +76,13 @@ addRectangle();
 
 // +text
 function addTextBox() {
-
+  idCount++; 
     const addTextBtn = document.querySelector('#addText');
 
     addTextBtn.addEventListener('click', () => {
-
+idCount++; 
         const textBox = document.createElement('div');
-
+        textBox.dataset.id = idCount;
         textBox.style.width = '120px';
         textBox.style.height = '80px';
         textBox.style.position = 'absolute';
@@ -91,6 +92,7 @@ function addTextBox() {
         textBox.textContent = 'Text here';
         textBox.style.border = '1px solid #ccc';
         textBox.style.padding = '8px';
+        textBox.style.border = 'none';
         textBox.dataset.type = 'text';
 
         // select text box
@@ -317,7 +319,8 @@ handleKeyInput();
 function addLayerItem(el) {
     const layer = document.createElement('div');
     layer.className = 'layer-item';
-    layer.textContent = el.dataset.type === 'rect' ? 'Rectangle' : 'Text';
+    layer.textContent =
+  (el.dataset.type === 'rect' ? 'Rectangle ' : 'Text ') + el.dataset.id;
 
     layer.el = el;
     el.layerItem = layer;
@@ -325,6 +328,8 @@ function addLayerItem(el) {
     layer.addEventListener('click', () => selectElement(el));
 
     layersList.appendChild(layer);
+
+    
 }
 
 
@@ -356,7 +361,14 @@ function loadProject() {
         });
 
         addLayerItem(el);
+        
     });
+
+    idCount = 0;
+canvas.querySelectorAll('[data-id]').forEach(el => {
+  const id = parseInt(el.dataset.id);
+  if (id > idCount) idCount = id;
+});
 }
 
 window.addEventListener('load', loadProject);
@@ -444,3 +456,6 @@ ${canvas.innerHTML}
     a.download = 'design.html';
     a.click();
 }
+
+
+

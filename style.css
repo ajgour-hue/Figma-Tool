@@ -1,7 +1,9 @@
 
 :root {
   /* Base */
-  --bg-main: #000000;
+  /* --bg-main: #000000; */
+  
+  --bg-main: #181B20;
   --text-main: aliceblue;
 
   /* Borders */
@@ -25,6 +27,9 @@
   --red: red;
   --yellow: yellow;
   --green: green;
+
+  /* border slection */
+  --border-select: white;
 
 }
 
@@ -54,6 +59,9 @@
   --red: red;
   --yellow: yellow;
   --green: green;
+
+  /* boreder selction */
+  --border-select: #2563eb;
 }
 
 
@@ -104,6 +112,7 @@ nav h2 {
   margin-left: 15px;
   font-weight: 600;
   letter-spacing: 0.5px;
+  margin-top: 10px;
 }
 
 nav button {
@@ -296,20 +305,29 @@ input {
 
 .selected {
   outline: 2px solid #00aaff;
-  outline-offset: 2px;
+  outline-offset: -2px;   
+  cursor: move;
+  
 }
 
 .resize {
-  width: 8px;
-  height: 8px;
-  background: blue;
+  width: 10px;
+  height: 10px;
+  background: var(--border-select);
+  border-radius: 50%;
   position: absolute;
+  display: none;  
 }
 
-.resize.br { right: 0; bottom: 0; cursor: se-resize; }
-.resize.bl { left: 0; bottom: 0; cursor: sw-resize; }
-.resize.tr { right: 0; top: 0; cursor: ne-resize; }
-.resize.tl { left: 0; top: 0; cursor: nw-resize; }
+.selected .resize {
+  display: block; 
+}
+
+.resize.br { right: -4px; bottom: -4px; cursor: se-resize; }
+.resize.bl { left: -4px; bottom: -4px; cursor: sw-resize; }
+.resize.tr { right: -4px; top: -4px; cursor: ne-resize; }
+.resize.tl { left: -4px; top: -4px; cursor: nw-resize; }
+
 
 .layer-panel{
     margin-top: 41px;
@@ -351,3 +369,4 @@ input {
     gap: 6px;
     color: #ddd;
 }
+
