@@ -393,3 +393,54 @@ moveDownBtn.addEventListener('click', () => {
 
 }
 movinUpDown();
+
+
+
+document.querySelector('#exportJson').addEventListener('click', exportJSON);
+
+// EXPORT JSON
+function exportJSON() {
+    const data = {
+        canvas: canvas.innerHTML
+    };
+
+    const json = JSON.stringify(data, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'design.json';
+    a.click();
+}
+
+
+document.querySelector('#exportHtml').addEventListener('click', exportHTML);
+
+// EXPORT HTML
+function exportHTML() {
+    const html = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Exported Design</title>
+<style>
+body { margin:0; padding:20px; }
+.canvas { position:relative; width:800px; height:500px; border:1px solid #ccc; }
+</style>
+</head>
+<body>
+<div class="canvas">
+${canvas.innerHTML}
+</div>
+</body>
+</html>
+`;
+
+    const blob = new Blob([html], { type: 'text/html' });
+
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'design.html';
+    a.click();
+}
