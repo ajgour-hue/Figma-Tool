@@ -59,12 +59,12 @@
 
 
                 <div class="hight-width">
-                    <label>Width: <input id="propWidth" type="number">  </label>
-                    <label>Height: <input id="propHeight" type="number"> </label>
+                    <label id="w">Width: <input id="propWidth" type="number">  </label>
+                    <label id="h">Height: <input id="propHeight" type="number"> </label>
                 </div>
 
                 <div class="bg-field">
-                    <label>Background Color:</label>
+                    <label id="bg">Background Color:</label>
                     <div class="bg-row">
                         <input type="color" id="propBg" value="#cccccc">
                         <input type="text" id="propBgProperty" value="#cccccc" readonly>
@@ -72,13 +72,14 @@
                 </div>
 
                 <div class="rotation">
-                    <input type="number" id="propRot" placeholder="Rotation (deg)">
+                   <label id="r"> Rotation:
+                     <input  type="number" id="propRot" placeholder="Rotation (deg)">
+                   </label>
                 </div>
 
-                <div class="text-content">
-                    <label>Text Content: <label for="propText"></label>
-                        <textarea id="propText" placeholder="Text here"></textarea></label>
-                </div>
+              <label id="t">Text Content:</label>
+<textarea id="propText" placeholder="Text here"></textarea>
+
 
                 <div class="delete">
                     <button id="deleteBtn">Delete</button>
